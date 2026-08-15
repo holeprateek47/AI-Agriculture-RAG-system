@@ -34,9 +34,21 @@ A menu-driven farmer advisory assistant that combines classical machine learning
 3. Run all cells. The key is loaded via `userdata.get('GROQ_API_KEY')` — never hard-coded.
 4. Follow the on-screen menu (options 1–7) to interact with the assistant.
 
-## Project Report
+## Uploading Data for YOLOv8 Disease Detection
 
-See the full project report (PDF/DOCX) in this repository for methodology, results, and screenshots.
+The leaf-disease classifier needs a labeled image dataset to train on, and a separate leaf photo to test predictions.
+
+**1. Upload the training dataset (zip file):**
+- Zip your leaf-disease image folders locally (each subfolder should be a class/disease name, e.g. `dataset/Tomato_Blight/`, `dataset/Healthy/`, etc.).
+- When you run the cell containing `uploaded = files.upload()` under the "YOLO Leaf Disease Detection" section, a file-picker will appear in Colab — select your `.zip` file.
+- The notebook automatically extracts it into `dataset_raw/` and splits it into train/val/test folders (70/15/15) for YOLOv8 training.
+
+**2. Upload a leaf image for disease detection:**
+- After the model is trained (or if using a pre-trained `best.pt` checkpoint), run the cell under the disease-detection section.
+- When prompted `Upload a leaf image to test:`, use the file-picker to upload a single `.jpg`/`.png` photo of the leaf you want diagnosed.
+- The model will display the predicted disease class, confidence score, and an AI-generated treatment plan.
+
+> Note: both uploads use Colab's `files.upload()`, which opens a browser file dialog — no need to place files in Google Drive first, though you can also load them from Drive by adjusting the file paths if you prefer persistent storage across sessions.
 
 ## Future Scope
 
